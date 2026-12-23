@@ -1,0 +1,21 @@
+name: Build Godot game and export as artifact
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/anothergithubuser7283/ghactionsgodotcontainer:main
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Build game
+        run: godot --export-pack Web index.pck --headless
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: GamePack
+          path: ./index.pck
